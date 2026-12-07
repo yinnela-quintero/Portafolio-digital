@@ -1,0 +1,251 @@
+/* =========================================================
+   Plantilla The Fifth Star · estilos (versión profesional)
+   Una sola página: cada sección es una tarjeta de borde fino.
+   ========================================================= */
+
+/* 1. Colores y fuentes (se definen una sola vez)
+   ✏️ CAMBIA: elige TUS colores. Cambia --principal, --acento y --naranja.
+   Puedes buscar combinaciones en coolors.co */
+:root {
+  --principal: #0F2A4A;   /* azul marino: títulos y tarjeta de inicio */
+  --acento: #2557A7;      /* azul acero: enlaces, etiquetas y botones */
+  --naranja: #C2570C;     /* solo para detalles pequeños (foco del teclado) */
+  --fondo: #EEF2F7;
+  --superficie: #FFFFFF;
+  --tinte: #F5F7FA;       /* tarjetas dentro de tarjetas */
+  --chip: #E3EAF4;
+  --texto: #334155;
+  --suave: #5B6A80;
+  --borde: #D8E0EB;
+  --sobre-acento: #FFFFFF;
+  --hero: #0F2A4A;        /* fondo de la tarjeta de inicio */
+  --titulos: "Montserrat", Arial, sans-serif;
+  --cuerpo: "Inter", Arial, sans-serif;
+  --radio: 14px;          /* esquinas de las tarjetas grandes */
+  --radio-chico: 8px;     /* esquinas de lo que va dentro */
+}
+
+/* Modo oscuro: solo se cambian los colores */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --principal: #C9D9F2; --acento: #7FA7E8; --naranja: #E3A15C;
+    --fondo: #0B1220; --superficie: #121B2E; --tinte: #18233B; --chip: #1E2B47;
+    --texto: #D3DCE8; --suave: #98A8C0; --borde: #25324D;
+    --sobre-acento: #0B1220; --hero: #17233D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --principal: #C9D9F2; --acento: #7FA7E8; --naranja: #E3A15C;
+  --fondo: #0B1220; --superficie: #121B2E; --tinte: #18233B; --chip: #1E2B47;
+  --texto: #D3DCE8; --suave: #98A8C0; --borde: #25324D;
+  --sobre-acento: #0B1220; --hero: #17233D;
+  color-scheme: dark;
+}
+
+/* 2. Base */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--cuerpo);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--texto);
+  background: var(--fondo);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--titulos); color: var(--principal); line-height: 1.2; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--acento); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+
+.contenedor {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main .contenedor { max-width: none; padding: 0; }
+
+/* 3. Menú fijo arriba */
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--superficie);
+}
+header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--superficie); border-bottom: 1px solid var(--borde);
+}
+nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; padding-block: 12px; }
+.logo { font-family: var(--titulos); font-weight: 800; color: var(--principal); text-decoration: none; font-size: 1.2rem; }
+.logo span { color: var(--acento); }
+#menu { list-style: none; display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; padding: 0; }
+#menu a {
+  display: inline-block; padding: 6px 0;
+  color: var(--texto); text-decoration: none; font-size: .88rem; font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+#menu a:hover { color: var(--acento); border-bottom-color: var(--acento); }
+#menu-btn {
+  display: none; background: none; border: 1px solid var(--borde); border-radius: var(--radio-chico);
+  color: var(--principal); font-size: 1.2rem; line-height: 1; padding: 8px 12px; cursor: pointer;
+}
+
+/* 4. Rejilla: cada sección es una tarjeta */
+main {
+  max-width: 1120px; margin: 20px auto;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px;
+}
+section {
+  grid-column: span 12;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: 36px; scroll-margin-top: 120px;
+}
+#about { grid-column: span 5; }
+#journey { grid-column: span 7; }
+#skills { grid-column: span 12; }
+#certifications { grid-column: span 12; }
+#web, #expotech { grid-column: span 12; }
+#achievements { grid-column: span 7; }
+#contact { grid-column: span 5; }
+
+.etiqueta { font-size: .85rem; font-weight: 600; color: var(--acento); margin-bottom: 6px; }
+h2 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); font-weight: 700; margin-bottom: 22px; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+.texto { max-width: 65ch; display: grid; gap: 14px; }
+
+/* 5. Home: tarjeta azul marino */
+#home { background: var(--hero); border-color: var(--hero); padding: 56px 48px; }
+.home { display: flex; align-items: center; gap: 44px; }
+.foto {
+  flex: none; width: 176px; height: 176px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--titulos); font-weight: 700; font-size: 3rem; letter-spacing: .02em;
+  color: #fff; background: rgba(255, 255, 255, .1);
+  border: 2px solid rgba(255, 255, 255, .35);
+}
+img.foto { object-fit: cover; }
+.estrellas { color: #E6B25C; letter-spacing: .3em; font-size: .85rem; }
+#home .etiqueta { color: #A9BEDD; margin: 6px 0 10px; }
+.home h1 { color: #fff; font-size: clamp(2.4rem, 6vw, 3.9rem); font-weight: 800; letter-spacing: -.02em; }
+.rol { font-size: 1.15rem; color: #C9D8EE; max-width: 46ch; margin-top: 8px; }
+.botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.btn {
+  display: inline-block; padding: 11px 22px; border-radius: var(--radio-chico);
+  background: var(--acento); color: var(--sobre-acento); border: 1px solid var(--acento);
+  font-weight: 600; font-size: .92rem; text-decoration: none;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn.borde { background: transparent; color: var(--principal); border-color: var(--borde); }
+.btn.borde:hover { border-color: var(--acento); color: var(--acento); filter: none; }
+/* Botones dentro de la tarjeta azul */
+.home .btn { background: #fff; color: #0F2A4A; border-color: #fff; }
+.home .btn.borde { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .45); }
+.home .btn.borde:hover { border-color: #fff; color: #fff; }
+
+/* 6. My Journey: línea de tiempo vertical */
+.linea { display: grid; gap: 14px; }
+.puesto { background: var(--tinte); border-radius: var(--radio-chico); padding: 16px 20px; border-left: 3px solid var(--acento); }
+.fecha { font-size: .85rem; font-weight: 600; color: var(--suave); }
+.puesto h3 { margin: 2px 0 8px; }
+.puesto h3 + h3 { margin-top: -4px; font-size: .95rem; font-weight: 600; color: var(--acento); }
+.puesto ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: .95rem; }
+
+/* 7. Skills */
+.grupos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.grupos > div { background: var(--tinte); border-radius: var(--radio-chico); padding: 16px 18px; }
+.grupos h3 { margin-bottom: 10px; font-size: .95rem; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li {
+  background: var(--superficie); border: 1px solid var(--borde); color: var(--principal);
+  border-radius: 6px; padding: 2px 11px; font-size: .86rem; font-weight: 500;
+}
+
+/* 8. Tarjetas internas (certificaciones, proyectos, Expo Tech) */
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.card { background: var(--tinte); border: 1px solid var(--borde); border-radius: 10px; padding: 18px; display: grid; gap: 10px; align-content: start; }
+.captura { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radio-chico); }
+.captura.logo { object-fit: contain; background: #fff; padding: 12px; }
+/* Expo Tech: tarjeta de ancho completo y logo que no se estira ni se recorta */
+#expotech .card { max-width: none !important; }
+#expotech .card img { width: 100%; height: auto; max-height: 280px; aspect-ratio: auto; object-fit: contain; background: #fff; border-radius: var(--radio-chico); padding: 12px; }
+.captura.vacia {
+  display: grid; place-items: center; text-align: center; padding: 12px;
+  background: var(--chip); color: var(--suave); font-size: .9rem;
+}
+.tipo { font-size: .85rem; font-weight: 600; color: var(--acento); margin-top: 4px; }
+.card h3 { font-size: 1.15rem; }
+.card p strong { color: var(--principal); }
+.yo { background: var(--superficie); border-left: 3px solid var(--acento); border-radius: 0 var(--radio-chico) var(--radio-chico) 0; padding: 8px 12px; }
+.tags { font-size: .85rem; color: var(--suave); font-weight: 500; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.mini {
+  display: inline-block; padding: 6px 16px; border-radius: 6px;
+  background: var(--acento); color: var(--sobre-acento); border: 1px solid var(--acento);
+  font-size: .85rem; font-weight: 600; text-decoration: none;
+}
+.mini:hover { filter: brightness(1.1); }
+.mini.borde { background: transparent; color: var(--principal); border-color: var(--borde); }
+.mini.borde:hover { border-color: var(--acento); color: var(--acento); filter: none; }
+
+/* Certificaciones */
+.cert { grid-auto-flow: column; grid-template-columns: auto 1fr; align-items: center; gap: 16px; }
+.insignia {
+  width: 76px; height: 76px; border-radius: var(--radio-chico); object-fit: contain;
+  display: grid; place-items: center;
+  background: var(--superficie); border: 1px solid var(--borde); color: var(--suave); font-size: .8rem; text-align: center;
+}
+.cert > div { min-width: 0; }
+.entidad { color: var(--suave); font-size: .9rem; margin: 2px 0 6px; }
+.enlace { font-size: .9rem; font-weight: 600; }
+
+/* 9. Achievements */
+.historias { display: grid; gap: 14px; }
+.historia { background: var(--tinte); border-radius: var(--radio-chico); padding: 16px 20px; border-left: 3px solid var(--acento); }
+.historia h3 { margin-bottom: 6px; }
+
+/* 10. Contacto */
+.contacto { display: grid; }
+.dato {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 14px;
+  padding: 13px 0; border-bottom: 1px solid var(--borde);
+}
+.dato:first-child { padding-top: 0; }
+.dato:last-child { border-bottom: none; padding-bottom: 0; }
+.dato span:first-child { font-weight: 600; color: var(--principal); }
+.dato a, .dato span:last-child { overflow-wrap: anywhere; }
+
+/* 11. Pie de página */
+footer {
+  max-width: 1120px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-left, 0px)) calc(32px + env(safe-area-inset-bottom, 0px));
+  text-align: center; color: var(--suave); font-size: .88rem;
+}
+.lema { margin-top: 2px; font-style: italic; }
+
+/* 12. Pantallas medianas y celulares */
+@media (max-width: 900px) {
+  #about, #journey, #skills, #certifications, #web, #expotech, #achievements, #contact { grid-column: span 12; }
+}
+@media (max-width: 760px) {
+  #menu-btn { display: block; }
+  #menu { display: none; width: 100%; flex-direction: column; gap: 0; padding-bottom: 8px; }
+  #menu.abierto { display: flex; }
+  #menu a { display: block; padding: 10px 0; border-bottom: 1px solid var(--borde); }
+  section { padding: 24px 20px; }
+  #home { padding: 36px 22px; }
+  .home { flex-direction: column; text-align: center; gap: 24px; }
+  .foto { width: 140px; height: 140px; font-size: 2.4rem; }
+  .rol { margin-inline: auto; }
+  .botones { justify-content: center; }
+  .grupos { grid-template-columns: 1fr; }
+  .cert { grid-auto-flow: row; grid-template-columns: 1fr; text-align: center; justify-items: center; }
+}
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
